@@ -559,6 +559,22 @@
   @media (max-width:900px){
     .fstat .flabel{ display:none; }
   }
+
+  /* ---------- SUB-PAGE PART TAG (e.g. "Bahagi 1 ng 2") ---------- */
+  .part-tag{
+    font-family:var(--mono); font-size:clamp(11px,0.95vw,13px); letter-spacing:.1em; text-transform:uppercase;
+    color:var(--paper-dim); padding:4px 11px; border:1px solid var(--line); border-radius:2px;
+  }
+
+  /* ---------- SULIRANIN 3.1: STANDALONE DEFINITIONS PAGE ---------- */
+  .defs-standalone{
+    display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,3vw,44px);
+    max-width:1100px; margin-top:clamp(30px,6vh,64px);
+  }
+  @media (max-width:800px){ .defs-standalone{ grid-template-columns:1fr; } }
+  .defs-standalone .def-card{ padding:clamp(26px,3.4vh,40px) clamp(26px,2.6vw,36px); }
+  .defs-standalone .def-card .dt{ font-size:clamp(24px,2.2vw,32px); margin-bottom:14px; }
+  .defs-standalone .def-card p{ font-size:clamp(16px,1.4vw,19.5px); line-height:1.6; }
 </style>
 </head>
 <body>
@@ -582,7 +598,7 @@
   <main class="stage">
 
     <!-- 0. COVER / GLOBE -->
-    <section class="panel active globe-cover" data-panel="0">
+    <section class="panel active globe-cover" data-panel="0" data-section="0">
       <div class="globe-stage" id="globeStage">
         <canvas id="globeCanvas"></canvas>
         <div class="globe-glow"></div>
@@ -604,7 +620,7 @@
     </section>
 
     <!-- 1. PANIMULA -->
-    <section class="panel" data-panel="1">
+    <section class="panel" data-panel="1" data-section="1">
       <div class="eyebrow">01 — Panimula</div>
       <h2 class="stitle">Isang bansang lumalaki, isang lakas-paggawang lumalaki</h2>
       <div class="layout layout-stats-bottom">
@@ -621,60 +637,64 @@
       </div>
     </section>
 
-    <!-- 2. KAHALAGAHAN -->
-    <section class="panel" data-panel="2">
-      <div class="eyebrow">02 — Kahalagahan</div>
+    <!-- 2. KAHALAGAHAN — 2.1 -->
+    <section class="panel" data-panel="2" data-section="2" data-sub="1">
+      <div class="eyebrow">02 — Kahalagahan<span class="part-tag">Bahagi 1 ng 2</span></div>
       <h2 class="stitle">Ang tao ang tunay na yaman ng bansa</h2>
       <div class="layout layout-full">
         <div class="body-copy text-lg">
-          <div class="subsections cols">
-            <div class="subsection">
-              <p>Ang yamang tao ang pinakamahalagang yaman ng isang bansa sapagkat <b>ang mga mamamayan ang lumilikha, nagpapatakbo, at nagpapaunlad ng ekonomiya</b>. Manggagawa, propesyonal, guro, negosyante, at magsasaka — silang lahat ang gumagawa ng mga produkto at nagbibigay ng mga serbisyong kailangan ng lipunan.</p>
-              <p>Kahit sagana ang isang bansa sa likas na yaman at may makabagong teknolohiya, hindi ito magiging kapaki-pakinabang kung wala ang mga taong may sapat na kaalaman, kasanayan, at mabuting kalusugan upang magamit ang mga ito nang mahusay. Ayon sa pinakahuling datos ng PSA, umabot sa <b>49.63 milyong Pilipino</b> ang may trabaho noong Mayo 2026, katumbas ng <b>95.2% employment rate</b> — pangunahin sa serbisyo (61.8%), agrikultura, at industriya.</p>
-            </div>
-            <div class="subsection">
-              <p>Binibigyang-diin din ng World Bank na ang pamumuhunan sa edukasyon, pagsasanay, kalusugan, at skills development ay mahalaga upang mapataas ang produktibidad ng mga manggagawa, makahikayat ng pamumuhunan, at makalikha ng mas maraming de-kalidad na trabaho — susi ito sa pagpapanatili ng paglago ng ekonomiya at pagpapabuti ng kalidad ng pamumuhay ng mga Pilipino.</p>
-              <p>Sa kabuuan, ang tunay na yaman ng isang bansa ay hindi lamang nasusukat sa dami ng likas na yaman nito kundi sa <b>kalidad ng mga taong bumubuo rito</b>. <span class="src">— PSA / World Bank</span></p>
-            </div>
-          </div>
+          <p>Ang yamang tao ang pinakamahalagang yaman ng isang bansa sapagkat <b>ang mga mamamayan ang lumilikha, nagpapatakbo, at nagpapaunlad ng ekonomiya</b>. Manggagawa, propesyonal, guro, negosyante, at magsasaka — silang lahat ang gumagawa ng mga produkto at nagbibigay ng mga serbisyong kailangan ng lipunan.</p>
+          <p>Kahit sagana ang isang bansa sa likas na yaman at may makabagong teknolohiya, hindi ito magiging kapaki-pakinabang kung wala ang mga taong may sapat na kaalaman, kasanayan, at mabuting kalusugan upang magamit ang mga ito nang mahusay. Ayon sa pinakahuling datos ng PSA, umabot sa <b>49.63 milyong Pilipino</b> ang may trabaho noong Mayo 2026, katumbas ng <b>95.2% employment rate</b> — pangunahin sa serbisyo (61.8%), agrikultura, at industriya.</p>
         </div>
       </div>
     </section>
 
-    <!-- 3. SULIRANIN -->
-    <section class="panel" data-panel="3">
-      <div class="eyebrow">03 — Suliranin</div>
+    <!-- 2. KAHALAGAHAN — 2.2 -->
+    <section class="panel" data-panel="2" data-section="2" data-sub="2">
+      <div class="eyebrow">02 — Kahalagahan<span class="part-tag">Bahagi 2 ng 2</span></div>
+      <h2 class="stitle">Ang tao ang tunay na yaman ng bansa</h2>
+      <div class="layout layout-full">
+        <div class="body-copy text-lg">
+          <p>Binibigyang-diin din ng World Bank na ang pamumuhunan sa edukasyon, pagsasanay, kalusugan, at skills development ay mahalaga upang mapataas ang produktibidad ng mga manggagawa, makahikayat ng pamumuhunan, at makalikha ng mas maraming de-kalidad na trabaho — susi ito sa pagpapanatili ng paglago ng ekonomiya at pagpapabuti ng kalidad ng pamumuhay ng mga Pilipino.</p>
+          <p>Sa kabuuan, ang tunay na yaman ng isang bansa ay hindi lamang nasusukat sa dami ng likas na yaman nito kundi sa <b>kalidad ng mga taong bumubuo rito</b>. <span class="src">— PSA / World Bank</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SULIRANIN — 3.1 -->
+    <section class="panel" data-panel="3" data-section="3" data-sub="1">
+      <div class="eyebrow">03 — Suliranin<span class="part-tag">Bahagi 1 ng 2</span></div>
       <h2 class="stitle">Unemployment at Underemployment</h2>
+      <div class="defs defs-standalone">
+        <div class="def-card"><div class="dt">Unemployment</div><p>Mga may edad 15 pataas na kabilang sa labor force, aktibong naghahanap ng trabaho o negosyo, ngunit walang trabaho.</p></div>
+        <div class="def-card"><div class="dt">Underemployment</div><p>Mga taong may trabaho na, ngunit naghahangad pa ng karagdagang oras o trabaho dahil hindi sapat ang kita o hindi angkop sa kwalipikasyon.</p></div>
+      </div>
+    </section>
+
+    <!-- 3. SULIRANIN — 3.2 -->
+    <section class="panel" data-panel="3" data-section="3" data-sub="2">
+      <div class="eyebrow">03 — Suliranin<span class="part-tag">Bahagi 2 ng 2</span></div>
+      <h2 class="stitle">Ang datos sa likod ng suliranin</h2>
       <div class="layout">
         <div class="body-copy">
-          <div class="subsections">
-            <div class="subsection">
-              <div class="defs">
-                <div class="def-card"><div class="dt">Unemployment</div><p>Mga may edad 15 pataas na kabilang sa labor force, aktibong naghahanap ng trabaho o negosyo, ngunit walang trabaho.</p></div>
-                <div class="def-card"><div class="dt">Underemployment</div><p>Mga taong may trabaho na, ngunit naghahangad pa ng karagdagang oras o trabaho dahil hindi sapat ang kita o hindi angkop sa kwalipikasyon.</p></div>
-              </div>
+          <p>Mula sa datos ng PSA, noong Enero 2026 ay umabot sa "peak" ang unemployment rate ng <b>5.8% (2.96 milyon)</b>, bunga ng seasonal post-holidays na pagbaba ng labor demand at economic activity — bumaba ito sa <b>4.8% (2.50 milyon)</b> noong Mayo 2026. Ang underemployment rate naman ay umabot sa <b>15.2%</b> noong Abril 2026, at ang pinakamababa ay noong Pebrero 2026 na may <b>11.8% (5.84 milyon)</b>. Ang digmaan ng US–Israel laban sa Iran ay isa rin sa dahilan ng pagtaas nito dahil sa paggambala nito sa hanapbuhay ng mga OFW.</p>
+          <div class="twocol-lists">
+            <div>
+              <div class="mini-head red">Sanhi</div>
+              <ul class="plain">
+                <li>Structural / job mismatch — hindi angkop ang skills sa hinihinging trabaho</li>
+                <li>Seasonal factors — pagbagsak ng trabaho pagkatapos ng holiday season</li>
+                <li>Global at panlabas na krisis — naaapektuhan ang hanapbuhay ng OFW</li>
+                <li>Kahinaan ng industriya — pagbaba ng imports/exports</li>
+              </ul>
             </div>
-            <div class="subsection">
-              <p>Mula sa datos ng PSA, noong Enero 2026 ay umabot sa "peak" ang unemployment rate ng <b>5.8% (2.96 milyon)</b>, bunga ng seasonal post-holidays na pagbaba ng labor demand at economic activity — bumaba ito sa <b>4.8% (2.50 milyon)</b> noong Mayo 2026. Ang underemployment rate naman ay umabot sa <b>15.2%</b> noong Abril 2026, at ang pinakamababa ay noong Pebrero 2026 na may <b>11.8% (5.84 milyon)</b>. Ang digmaan ng US–Israel laban sa Iran ay isa rin sa dahilan ng pagtaas nito dahil sa paggambala nito sa hanapbuhay ng mga OFW.</p>
-              <div class="twocol-lists">
-                <div>
-                  <div class="mini-head red">Sanhi</div>
-                  <ul class="plain">
-                    <li>Structural / job mismatch — hindi angkop ang skills sa hinihinging trabaho</li>
-                    <li>Seasonal factors — pagbagsak ng trabaho pagkatapos ng holiday season</li>
-                    <li>Global at panlabas na krisis — naaapektuhan ang hanapbuhay ng OFW</li>
-                    <li>Kahinaan ng industriya — pagbaba ng imports/exports</li>
-                  </ul>
-                </div>
-                <div>
-                  <div class="mini-head">Epekto</div>
-                  <ul class="plain">
-                    <li>Pamilya — pagbaba ng kita, kahirapan, food insecurity, migration</li>
-                    <li>Lipunan — paglaganap ng impormal na sektor (hal. unlicensed vendors)</li>
-                    <li>Ekonomiya — bumabang produksyon/konsumo, bumabang GNI at GDP</li>
-                  </ul>
-                </div>
-              </div>
+            <div>
+              <div class="mini-head">Epekto</div>
+              <ul class="plain">
+                <li>Pamilya — pagbaba ng kita, kahirapan, food insecurity, migration</li>
+                <li>Lipunan — paglaganap ng impormal na sektor (hal. unlicensed vendors)</li>
+                <li>Ekonomiya — bumabang produksyon/konsumo, bumabang GNI at GDP</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -692,7 +712,7 @@
     </section>
 
     <!-- 4. MGA PAGKILOS -->
-    <section class="panel panel-enlarge" data-panel="4">
+    <section class="panel panel-enlarge" data-panel="4" data-section="4">
       <div class="eyebrow">04 — Mga Pagkilos</div>
       <h2 class="stitle">Mga programa ng pamahalaan</h2>
       <div class="layout" style="grid-template-columns:1fr;">
@@ -710,29 +730,35 @@
       </div>
     </section>
 
-    <!-- 5. KONKLUSYON -->
-    <section class="panel" data-panel="5">
-      <div class="eyebrow">05 — Konklusyon</div>
+    <!-- 5. KONKLUSYON — 5.1 -->
+    <section class="panel" data-panel="5" data-section="5" data-sub="1">
+      <div class="eyebrow">05 — Konklusyon<span class="part-tag">Bahagi 1 ng 2</span></div>
       <h2 class="stitle">Bakit nagpapatuloy ang suliranin</h2>
       <div class="floating-stats" aria-hidden="true">
         <div class="fstat fstat-1 red"><span class="fdot"></span><span class="flabel"><b>25.0%</b> pinakamataas na underemployment — SOCCSKSARGEN</span></div>
         <div class="fstat fstat-2 red"><span class="fdot"></span><span class="flabel"><b>44.8%</b> pinakamataas sa lalawigan — Sarangani</span></div>
+      </div>
+      <div class="layout layout-full">
+        <div class="body-copy">
+          <p>Nagpapatuloy ang suliraning ito dahil sa <b>hindi pagtugma ng bilis ng paglaki ng lakas-paggawa sa bilang ng disenteng trabahong nalilikha ng ekonomiya</b>, kasabay ng kakulangan sa sahod na kinakailangan para sa araw-araw na pamumuhay.</p>
+          <p>Ayon sa PSA, umabot sa 4.8% ang unemployment rate noong Mayo 2026 — katumbas ng 2.50 milyong Pilipino — mas mataas kumpara sa 3.9% noong Mayo 2025 (RAPPLER). Ang underemployment rate naman ay 12.2%, o humigit-kumulang <b>6.04 milyong manggagawa</b> ang nagnanais pa ng dagdag na oras o mas magandang sahod.</p>
+          <p>Sa antas ng rehiyon, ang <b>SOCCSKSARGEN</b> ang may pinakamataas na underemployment rate sa 25.0%, habang ang lalawigan ng <b>Sarangani</b> ay may pinakamataas na antas sa 44.8% (Daily Tribune) — nagpapakita ng malaking agwat sa oportunidad sa pagitan ng mga rehiyon.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KONKLUSYON — 5.2 -->
+    <section class="panel" data-panel="5" data-section="5" data-sub="2">
+      <div class="eyebrow">05 — Konklusyon<span class="part-tag">Bahagi 2 ng 2</span></div>
+      <h2 class="stitle">Bakit nagpapatuloy ang suliranin</h2>
+      <div class="floating-stats" aria-hidden="true">
         <div class="fstat fstat-3 amber"><span class="fdot"></span><span class="flabel"><b>42 oras</b> average work hours/linggo — Enero 2026</span></div>
         <div class="fstat fstat-4"><span class="fdot"></span><span class="flabel"><b>6.04M</b> manggagawang underemployed</span></div>
       </div>
       <div class="layout layout-full">
         <div class="body-copy">
-          <div class="subsections cols">
-            <div class="subsection">
-              <p>Nagpapatuloy ang suliraning ito dahil sa <b>hindi pagtugma ng bilis ng paglaki ng lakas-paggawa sa bilang ng disenteng trabahong nalilikha ng ekonomiya</b>, kasabay ng kakulangan sa sahod na kinakailangan para sa araw-araw na pamumuhay.</p>
-              <p>Ayon sa PSA, umabot sa 4.8% ang unemployment rate noong Mayo 2026 — katumbas ng 2.50 milyong Pilipino — mas mataas kumpara sa 3.9% noong Mayo 2025 (RAPPLER). Ang underemployment rate naman ay 12.2%, o humigit-kumulang <b>6.04 milyong manggagawa</b> ang nagnanais pa ng dagdag na oras o mas magandang sahod.</p>
-              <p>Sa antas ng rehiyon, ang <b>SOCCSKSARGEN</b> ang may pinakamataas na underemployment rate sa 25.0%, habang ang lalawigan ng <b>Sarangani</b> ay may pinakamataas na antas sa 44.8% (Daily Tribune) — nagpapakita ng malaking agwat sa oportunidad sa pagitan ng mga rehiyon.</p>
-            </div>
-            <div class="subsection">
-              <p>Marami ring manggagawa ang napipilitang magtrabaho nang mas mahaba dahil sa tumataas na gastusin sa pamumuhay. Ayon sa INQUIRER.net, tumaas ang average na oras ng trabaho bawat linggo mula 40.4 oras noong Enero 2025 patungong 42 oras noong Enero 2026 — senyales, ayon sa mga grupong pantrabaho, ng mga manggagawang "nagpapaikot" lamang ng oras upang makasabay sa mataas na presyo.</p>
-              <p>Idagdag pa rito ang patuloy na <b>brain drain at labor migration</b>, mababang sahod sa maraming sektor, at hindi pa rin sapat na akmang bilang ng trabaho para sa mga bagong graduate — mga salik na sama-samang nagpapahaba sa suliraning ito sa halip na malutas.</p>
-            </div>
-          </div>
+          <p>Marami ring manggagawa ang napipilitang magtrabaho nang mas mahaba dahil sa tumataas na gastusin sa pamumuhay. Ayon sa INQUIRER.net, tumaas ang average na oras ng trabaho bawat linggo mula 40.4 oras noong Enero 2025 patungong 42 oras noong Enero 2026 — senyales, ayon sa mga grupong pantrabaho, ng mga manggagawang "nagpapaikot" lamang ng oras upang makasabay sa mataas na presyo.</p>
+          <p>Idagdag pa rito ang patuloy na <b>brain drain at labor migration</b>, mababang sahod sa maraming sektor, at hindi pa rin sapat na akmang bilang ng trabaho para sa mga bagong graduate — mga salik na sama-samang nagpapahaba sa suliraning ito sa halip na malutas.</p>
         </div>
       </div>
     </section>
@@ -757,6 +783,18 @@
   const curNum = document.getElementById('curNum');
   const total = panels.length;
   let idx = 0;
+
+  // map each top-level section number -> index of its first panel
+  const sectionStart = {};
+  panels.forEach((p,i)=>{
+    const s = parseInt(p.dataset.section, 10);
+    if (!(s in sectionStart)) sectionStart[s] = i;
+  });
+
+  function sectionLabel(panel){
+    const s = String(panel.dataset.section).padStart(2,'0');
+    return panel.dataset.sub ? `${s}.${panel.dataset.sub}` : s;
+  }
 
   // build progress dots
   for(let i=0;i<total;i++){
@@ -796,14 +834,16 @@
     const newIdx = Math.max(0, Math.min(total-1, i));
     if (newIdx === idx || (animating && !prefersReducedMotion)) return;
 
-    tabs.forEach((t,ti)=>t.classList.toggle('active', ti===newIdx));
+    const newPanel = panels[newIdx];
+    const newSection = parseInt(newPanel.dataset.section, 10);
+
+    tabs.forEach((t,ti)=>t.classList.toggle('active', ti===newSection));
     pdots.forEach((d,di)=>d.classList.toggle('on', di===newIdx));
-    curNum.textContent = String(newIdx).padStart(2,'0');
+    curNum.textContent = sectionLabel(newPanel);
     document.getElementById('prevBtn').disabled = newIdx===0;
     document.getElementById('nextBtn').disabled = newIdx===total-1;
 
     const oldPanel = panels[idx];
-    const newPanel = panels[newIdx];
     const dir = newIdx > idx ? 'next' : 'prev';
     idx = newIdx;
     animateCounts(newPanel);
@@ -832,14 +872,17 @@
     newPanel.addEventListener('animationend', finishNew);
   }
 
-  tabs.forEach(t=> t.addEventListener('click', ()=> go(parseInt(t.dataset.i))));
+  tabs.forEach(t=> t.addEventListener('click', ()=> go(sectionStart[parseInt(t.dataset.i, 10)])));
   document.getElementById('prevBtn').addEventListener('click', ()=>go(idx-1));
   document.getElementById('nextBtn').addEventListener('click', ()=>go(idx+1));
 
   window.addEventListener('keydown', (e)=>{
     if(e.key==='ArrowRight' || e.key===' ') { go(idx+1); e.preventDefault(); }
     if(e.key==='ArrowLeft') { go(idx-1); e.preventDefault(); }
-    if(e.key>='0' && e.key<='5') go(parseInt(e.key));
+    if(e.key>='0' && e.key<='5'){
+      const s = parseInt(e.key, 10);
+      if (s in sectionStart) go(sectionStart[s]);
+    }
   });
 
   // build the labor-force dot ledger (100 cells): 4.8% red (unemployed), next 12.2% amber (underemployed)
